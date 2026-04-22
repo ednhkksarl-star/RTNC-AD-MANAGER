@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/* Charte graphique RTNC Ad Manager - fond verâtre (comme Nos Avantages) */
+:root {
+  --background: #dcfce7;
+  --foreground: rgba(0, 0, 0, 0.88);
+  --card-bg: #ffffff;
+  --primary: #e63946;
+  --primary-hover: #f24e60;
+  --primary-dark: #c1121f;
+  --accent-red: #dc3545;
+  --accent-green: #28a745;
+  --accent-violet: #8a2be2;
+  --text-secondary: rgba(0, 0, 0, 0.65);
+  --text-tertiary: rgba(0, 0, 0, 0.45);
+  --border: #e8e8e8;
+  --sidebar-header: #eab308;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Ant Design overrides - mode clair */
+.ant-layout {
+  background: var(--background) !important;
+}
+.ant-table-wrapper .ant-table {
+  background: transparent !important;
+}
+.ant-table-thead > tr > th {
+  background: #fafafa !important;
+  color: rgba(0, 0, 0, 0.88) !important;
+}
+.ant-table-tbody > tr > td {
+  color: rgba(0, 0, 0, 0.88) !important;
+}
+.ant-card-head-title,
+.ant-card .ant-statistic-title {
+  color: rgba(0, 0, 0, 0.65) !important;
+}
+.ant-card .ant-statistic-content {
+  color: rgba(0, 0, 0, 0.88) !important;
+}
+.ant-form-item-label > label {
+  color: rgba(0, 0, 0, 0.88) !important;
+}
+.ant-input,
+.ant-input-number-input,
+.ant-picker-input > input {
+  color: rgba(0, 0, 0, 0.88) !important;
+}
+.ant-drawer-title,
+.ant-drawer-body {
+  color: rgba(0, 0, 0, 0.88) !important;
+}
+.ant-alert-message,
+.ant-alert-description {
+  color: rgba(0, 0, 0, 0.88) !important;
+}
+.ant-tabs-tab {
+  color: rgba(0, 0, 0, 0.65) !important;
+}
+.ant-tabs-tab.ant-tabs-tab-active .ant-tabs-tab-btn {
+  color: rgba(0, 0, 0, 0.88) !important;
+}
+.ant-select-selector,
+.ant-select-selection-placeholder,
+.ant-select-selection-item {
+  color: rgba(0, 0, 0, 0.88) !important;
+}
+.ant-btn-default {
+  color: rgba(0, 0, 0, 0.88) !important;
+  border-color: #d9d9d9 !important;
+}
+.ant-btn-default:hover {
+  color: var(--primary) !important;
+  border-color: var(--primary) !important;
+}
+
+/* Animations landing page */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-400 { animation-delay: 400ms; }
+.animate-delay-500 { animation-delay: 500ms; }
+.animate-delay-700 { animation-delay: 700ms; }
+
+/* Halo / glow coloré sur les icônes "Comment ça marche" (ambre/doré) */
+@keyframes stepIconGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4), 0 0 20px 6px rgba(245, 158, 11, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(245, 158, 11, 0.2), 0 0 32px 10px rgba(245, 158, 11, 0.25);
+  }
+}
+/* Halo vert pour la section "Nos Avantages" */
+@keyframes stepIconGlowGreen {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4), 0 0 20px 6px rgba(34, 197, 94, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(34, 197, 94, 0.2), 0 0 32px 10px rgba(34, 197, 94, 0.25);
+  }
+}
+.step-icon-halo {
+  animation: stepIconGlow 2.5s ease-in-out infinite;
+}
+.step-icon-halo-green {
+  animation: stepIconGlowGreen 2.5s ease-in-out infinite;
+}
+
+/* Remplissage du bouton au survol (landing + app) */
+.btn-fill-hover {
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+.btn-fill-hover:hover {
+  background: rgba(255, 255, 255, 0.95) !important;
+  color: #1a1a2c !important;
+}
+.btn-fill-hover:hover svg {
+  color: #1a1a2c !important;
+}
+/* Boutons outline (bordure blanche) : au survol fond blanc, texte sombre */
+.btn-fill-primary {
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+}
+.btn-fill-primary:hover {
+  background: var(--primary) !important;
+  color: white !important;
+  border-color: var(--primary) !important;
+}
+/* Boutons déjà pleins : au survol légèrement plus vif */
+.btn-solid-hover:hover {
+  filter: brightness(1.08);
+}
+/* Boutons Ant Design primary : remplissage au survol */
+.ant-btn-primary:hover {
+  filter: brightness(1.1);
+}
